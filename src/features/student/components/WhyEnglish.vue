@@ -11,7 +11,7 @@ import type { CharacterKey } from '@/domain/content'
 import SpeakButton from '../play/SpeakButton.vue'
 
 /*
- * "Neden İngilizce?": a small rocket button on the home hero opens a short
+ * "İngilizce sana neler kazandırır?": a big inviting card on the home page opens a short
  * slideshow where the mascots take turns telling what English can open up,
  * each line in Turkish and English.
  */
@@ -26,6 +26,7 @@ const SLIDES: { who: CharacterKey; mood: Expression; tr: string; en: string }[] 
   { who: 'momo', mood: 'happy', tr: 'Bir gün başka ülkelerden insanlara Türkiye’yi, şehrini ve sevdiğin şeyleri sen anlatırsın.', en: 'One day, you can tell the world about Türkiye.' },
   { who: 'dora', mood: 'encouraging', tr: 'En güzeli: her ders bu kapılardan birini biraz daha aralıyor. Hadi, bir ders daha!', en: 'Every lesson takes you one step closer. Let’s go!' },
 ]
+const CAST: CharacterKey[] = ['momo', 'leo', 'sasha', 'piko', 'dora']
 const NAMES: Record<CharacterKey, string> = { piko: 'Piko', sasha: 'Sasha', momo: 'Momo', dora: 'Dora', leo: 'Leo' }
 
 const open = ref(false)
@@ -47,12 +48,21 @@ function go(d: number) {
 <template>
   <button
     type="button"
-    class="why-btn focus-ring bg-accent text-on-accent flex h-11 w-11 items-center justify-center rounded-full shadow-(--shadow-card)"
-    aria-label="Neden İngilizce? İngilizcenin sana neler kazandıracağını gör"
-    title="Neden İngilizce?"
+    class="why-card focus-ring rounded-shell relative w-full overflow-hidden p-5 text-start shadow-(--shadow-card) sm:p-6"
+    aria-label="İngilizce sana neler kazandırır? Maskotlar sırayla anlatıyor. Açmak için dokun."
     @click="start"
   >
-    <Rocket :size="22" aria-hidden="true" />
+    <span class="relative flex flex-col gap-4 sm:flex-row sm:items-center">
+      <span class="flex -space-x-3 shrink-0" aria-hidden="true">
+        <LuguMascot v-for="(c, n) in CAST" :key="c" :character="c" expression="happy" :size="64" class="why-peek" :style="{ animationDelay: `${n * 0.25}s` }" />
+      </span>
+      <span class="flex min-w-0 flex-1 flex-col gap-1">
+        <span class="type-eyebrow text-on-primary/80 flex items-center gap-1"><Rocket :size="16" aria-hidden="true" /> Maskotların sana anlatmak istiyor</span>
+        <span class="type-title text-on-primary block">İngilizce sana neler kazandırır?</span>
+        <span class="type-body text-on-primary/90 block">Dünyayı gezmek, yeni arkadaşlar, hayalindeki meslek… 9 süper sır seni bekliyor!</span>
+      </span>
+      <span class="why-go bg-accent text-on-accent rounded-control type-task shrink-0 self-start px-4 py-2 font-bold sm:self-center">Hadi bak! 👆</span>
+    </span>
   </button>
 
   <ResponsiveDialog v-model="open" title="İngilizce sana neler kazandırır?" close-label="Kapat">
@@ -79,12 +89,30 @@ function go(d: number) {
 </template>
 
 <style scoped>
-.why-btn {
-  animation: why-bob 3s ease-in-out infinite;
+.why-card {
+  background: linear-gradient(135deg, var(--color-primary), color-mix(in oklab, var(--color-primary) 55%, var(--color-accent)));
+  transition: transform var(--duration-fast) ease;
+}
+.why-card:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+.why-card:active {
+  transform: scale(var(--press-scale));
+}
+.why-peek {
+  animation: why-bob 2.4s ease-in-out infinite;
 }
 @keyframes why-bob {
   50% {
-    transform: translateY(-3px) rotate(-6deg);
+    transform: translateY(-6px) rotate(-5deg);
+  }
+}
+.why-go {
+  animation: why-pulse 1.6s ease-in-out infinite;
+}
+@keyframes why-pulse {
+  50% {
+    transform: scale(1.08);
   }
 }
 .why-enter-active,
@@ -102,7 +130,8 @@ function go(d: number) {
   transform: translateX(-16px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .why-btn {
+  .why-peek,
+  .why-go {
     animation: none;
   }
 }

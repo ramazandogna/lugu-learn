@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { BaseButton } from 'rei-kit'
-import { Clock, Compass, Map, Snowflake, Trophy, WandSparkles } from 'lucide-vue-next'
+import { Clock, Map, Snowflake, Trophy, WandSparkles } from 'lucide-vue-next'
 
 import { AmbientLayer, AvatarArt, CandyButton, EmptyScene, JarProgress, LessonJar, LoadingScene, LuguMark, LuguMascot, WorldBackground, playSound, unitThemeAttrs, useReducedMotion } from '@/design'
 import type { Expression } from '@/design'
@@ -154,7 +154,6 @@ const hayalTo = computed(() => (current.value ? `/hayal/${current.value.id}` : n
       role="region"
     >
       <AmbientLayer kind="candy" :count="2" :active="!reduced" />
-      <div class="absolute top-3 right-3" style="z-index: var(--z-raised)"><WhyEnglish /></div>
       <div class="relative grid gap-6 p-4 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-center md:gap-8 md:p-8">
         <div class="flex min-w-0 flex-col gap-4">
           <div class="flex items-center gap-4">
@@ -285,16 +284,11 @@ const hayalTo = computed(() => (current.value ? `/hayal/${current.value.id}` : n
       </div>
     </section>
 
+    <WhyEnglish />
+
     <section aria-labelledby="more-title" class="flex flex-col gap-3">
       <h2 id="more-title" class="sr-only">Keşfet ve hayal kur</h2>
       <div class="grid gap-3 sm:grid-cols-2">
-        <RouterLink to="/kesfet" class="surface surface-interactive rounded-card flex items-center gap-3 p-4">
-          <Compass :size="32" class="text-primary shrink-0" aria-hidden="true" />
-          <span class="min-w-0">
-            <span class="type-task text-ink block">İngilizce ile neler yapabilirsin?</span>
-            <span class="type-small text-ink-soft block">8 dünya, dokundukça açılır.</span>
-          </span>
-        </RouterLink>
         <RouterLink v-if="hayalTo" :to="hayalTo" class="surface surface-interactive rounded-card flex items-center gap-3 p-4">
           <WandSparkles :size="32" class="text-primary shrink-0" aria-hidden="true" />
           <span class="min-w-0">

@@ -3,7 +3,7 @@ import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { RouterLink } from 'vue-router'
 import { BaseButton } from 'rei-kit'
-import { ChevronLeft, Compass, WandSparkles } from 'lucide-vue-next'
+import { ChevronLeft, WandSparkles } from 'lucide-vue-next'
 
 import { AmbientLayer, CharacterBubble, EmptyScene, JarProgress, LearningMap, LoadingScene, WorldBackground, useReducedMotion } from '@/design'
 import { CHARACTER_KEYS, type CharacterKey } from '@/domain/content'
@@ -135,13 +135,6 @@ function locked(lessonId: string) {
           <span class="min-w-0">
             <span class="type-task text-ink block">Hayal kur</span>
             <span class="type-small text-ink-soft block">Ders {{ here.sequence }} kelimeleriyle karakter ve sahne kur.</span>
-          </span>
-        </RouterLink>
-        <RouterLink to="/kesfet" class="surface surface-interactive rounded-card flex items-center gap-3 p-4">
-          <Compass :size="32" class="text-primary shrink-0" aria-hidden="true" />
-          <span class="min-w-0">
-            <span class="type-task text-ink block">İngilizce ile neler yapabilirsin?</span>
-            <span class="type-small text-ink-soft block">8 dünyayı gez.</span>
           </span>
         </RouterLink>
       </div>
