@@ -99,6 +99,7 @@ watch(
   (now, before) => {
     if (!question || now === null || now === undefined || before !== null && before !== undefined) return
     mood.answered(correct.value)
+    if (question.type !== 'choice') playSound(correct.value ? 'dogru' : 'yanlis-yumusak')
     if (correct.value) {
       wrongRow.value = 0
       rain.value++

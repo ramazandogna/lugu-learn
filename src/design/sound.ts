@@ -20,6 +20,9 @@ export type SoundName =
   | 'lav-tik'
   | 'hover-basis'
   | 'horoz'
+  | 'kart-cevir'
+  | 'bolum-bitti'
+  | 'test-bitti'
 
 const KEY = 'lugu.sound.muted'
 const MASTER = 0.5
@@ -167,7 +170,14 @@ const RECIPES: Record<SoundName, (c: AudioContext, t: number) => void> = {
     tone(c, { type: 'sine', f0: 140, f1: 70, at: t, dur: 0.12, gain: 0.2 })
     noise(c, { at: t, dur: 0.04, gain: 0.2, filter: 'lowpass', f0: 1200 })
   },
-  dogru: (c, t) => [523, 659, 784].forEach((f, i) => tone(c, { type: 'triangle', f0: f, at: t + i * 0.07, dur: 0.07, gain: 0.12 })),
+  /* Correct answer: a quick bright "ding-ding!" with a sparkle on top. */
+  dogru: (c, t) => {
+    tone(c, { type: 'triangle', f0: NOTE.E5 * 2, at: t, dur: 0.09, gain: 0.11 })
+    tone(c, { type: 'sine', f0: NOTE.E5, at: t, dur: 0.12, gain: 0.07 })
+    tone(c, { type: 'triangle', f0: NOTE.C6 * 1.5, at: t + 0.08, dur: 0.22, gain: 0.1 })
+    tone(c, { type: 'sine', f0: NOTE.G5, at: t + 0.08, dur: 0.25, gain: 0.07 })
+    noise(c, { at: t + 0.1, dur: 0.18, gain: 0.025, filter: 'highpass', f0: 7000 })
+  },
   'yanlis-yumusak': (c, t) => tone(c, { type: 'sine', f0: 330, f1: 262, at: t, dur: 0.2, gain: 0.1, filter: { type: 'lowpass', freq: 900 } }),
   pop: (c, t) => tone(c, { type: 'sine', f0: 600, f1: 1200, at: t, dur: 0.08, gain: 0.15 }),
   whoosh: (c, t) => noise(c, { at: t, dur: 0.2, gain: 0.1, filter: 'bandpass', f0: 400, f1: 2000 }),
@@ -184,6 +194,30 @@ const RECIPES: Record<SoundName, (c: AudioContext, t: number) => void> = {
   piko: (c, t) => tone(c, { type: 'sine', f0: 392, f1: 330, at: t, dur: 0.18, gain: 0.1, vibrato: 6 }),
   'lav-tik': (c, t) => tone(c, { type: 'square', f0: 220, at: t, dur: 0.03, gain: 0.05 }),
   'hover-basis': (c, t) => tone(c, { type: 'sine', f0: 1000, at: t, dur: 0.02, gain: 0.06 }),
+  /* Word card flip: a soft paper "fwip" that rises. */
+  'kart-cevir': (c, t) => {
+    noise(c, { at: t, dur: 0.12, gain: 0.07, filter: 'bandpass', f0: 800, f1: 3200 })
+    tone(c, { type: 'sine', f0: 500, f1: 900, at: t + 0.04, dur: 0.08, gain: 0.05 })
+  },
+  /* Section complete: a bouncy rising arpeggio that lands on a ringing bell. */
+  'bolum-bitti': (c, t) => {
+    ;[NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C6].forEach((f, i) => tone(c, { type: 'square', f0: f, at: t + i * 0.08, dur: 0.09, gain: 0.05, filter: { type: 'lowpass', freq: 3000 } }))
+    tone(c, { type: 'sine', f0: NOTE.C6 * 2, at: t + 0.34, dur: 0.9, gain: 0.08 })
+    tone(c, { type: 'sine', f0: NOTE.G5 * 2, at: t + 0.34, dur: 0.7, gain: 0.05 })
+    noise(c, { at: t + 0.34, dur: 0.3, gain: 0.03, filter: 'highpass', f0: 8000 })
+  },
+  /* Test finished: a cartoon brass "ta-da-daaa!" with a cymbal. */
+  'test-bitti': (c, t) => {
+    const brass = (f: number, at: number, dur: number) => {
+      tone(c, { type: 'sawtooth', f0: f, at, dur, gain: 0.07, filter: { type: 'lowpass', freq: 2200 }, vibrato: dur > 0.3 ? 5 : undefined })
+      tone(c, { type: 'sawtooth', f0: f * 1.5, at, dur, gain: 0.035, filter: { type: 'lowpass', freq: 2200 } })
+    }
+    brass(NOTE.G5 / 2, t, 0.12)
+    brass(NOTE.G5 / 2, t + 0.15, 0.12)
+    brass(NOTE.C5, t + 0.3, 0.75)
+    noise(c, { at: t + 0.3, dur: 0.6, gain: 0.05, filter: 'highpass', f0: 5000 })
+    ;[NOTE.C6, NOTE.E5 * 2, NOTE.G5 * 2].forEach((f, i) => tone(c, { type: 'triangle', f0: f, at: t + 0.45 + i * 0.07, dur: 0.12, gain: 0.05 }))
+  },
   /* Cartoon rooster "ü-ürü-üüü!" for the end of a break: four squawky syllables, the third long and wobbly. */
   horoz: (c, t) => {
     const crow = (f0: number, f1: number, at: number, dur: number, vibrato?: number) => {

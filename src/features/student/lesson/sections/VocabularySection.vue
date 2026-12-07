@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { BaseButton } from 'rei-kit'
 import { RotateCw } from 'lucide-vue-next'
 
-import { CandyButton, CharacterBubble, JarProgress } from '@/design'
+import { CandyButton, CharacterBubble, JarProgress, playSound } from '@/design'
 import type { ResolvedPlay } from '@/play/resolve-play'
 
 import SpeakButton from '../../play/SpeakButton.vue'
@@ -41,6 +41,7 @@ function save() {
 }
 function flip() {
   flipped.value = !flipped.value
+  playSound('kart-cevir')
   if (flipped.value && !seen.value.has(item.value.id)) {
     seen.value = new Set([...seen.value, item.value.id])
     save()

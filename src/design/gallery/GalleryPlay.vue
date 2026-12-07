@@ -11,7 +11,7 @@ import TapBeacon from '../components/TapBeacon.vue'
 import { playSound, type SoundName } from '../sound'
 import GallerySection from './GallerySection.vue'
 
-const SOUNDS: SoundName[] = ['tik', 'muhur', 'dogru', 'yanlis-yumusak', 'pop', 'whoosh', 'kutlama-kucuk', 'kutlama-buyuk', 'seri-pof', 'piko']
+const SOUNDS: SoundName[] = ['tik', 'muhur', 'dogru', 'yanlis-yumusak', 'pop', 'whoosh', 'kutlama-kucuk', 'kutlama-buyuk', 'seri-pof', 'piko', 'horoz', 'kart-cevir', 'bolum-bitti', 'test-bitti']
 const picked = ref<string | null>(null)
 const checked = ref(false)
 const ANSWER = 'b'

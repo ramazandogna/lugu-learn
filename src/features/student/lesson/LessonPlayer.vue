@@ -154,7 +154,7 @@ function onComplete(k: SectionKey) {
   interlude.value = { from: k, next, wasDone }
   stamped.value = false
   playSound('muhur')
-  playSound('whoosh')
+  setTimeout(() => playSound('bolum-bitti'), 250)
   flight.value++
   void nextTick(() => doneBtn.value?.focus())
 }

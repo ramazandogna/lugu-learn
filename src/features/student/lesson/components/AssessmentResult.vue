@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { ProgressBar } from 'rei-kit'
 
-import { CandyButton, CharacterBubble } from '@/design'
+import { onMounted } from 'vue'
+
+import { CandyButton, CharacterBubble, playSound } from '@/design'
 import type { AssessmentScore } from '@/lib/database.types'
 
 import { stepsOf } from '../../play/tr'
 
 /* The server's score for the final check. Encouraging whatever the number. */
 const { score } = defineProps<{ score: AssessmentScore }>()
+onMounted(() => playSound('test-bitti'))
 const emit = defineEmits<{ continue: [] }>()
 
 const line = (p: number) =>
