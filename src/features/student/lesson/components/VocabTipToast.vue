@@ -22,14 +22,15 @@ onBeforeUnmount(() => clearTimeout(t))
       type="button"
       class="vtt surface rounded-shell focus-ring pointer-events-auto flex w-full max-w-md items-center gap-3 border-2 border-accent p-4 text-start shadow-(--shadow-card)"
       role="status"
-      aria-label="Kelime ipucu: Her kelimeyi 3 kez çalış. Zorlanırsan şaşırdığın kelimeleri 3 kez çalış. Kapatmak için dokun."
+      aria-label="Kelime ipucu: Her kelimeyi defterine 3 kere yaz! Zor gelirse sadece yanıldığın kelimeleri 3 kere yaz. Unutma, yazdığın şeyleri sonra hatırlamak çok kolay. Kapatmak için dokun."
       @click="emit('done')"
     >
       <LuguMascot character="momo" expression="happy" :size="56" />
       <span class="min-w-0 flex-1">
         <span class="type-eyebrow text-ink-soft block">Momo'dan süper ipucu ✨</span>
-        <span class="type-task text-ink block">Her kelimeyi <strong>3 kez</strong> çalışırsan beynine yapışır!</span>
-        <span class="type-small text-ink-soft block">Zor gelirse dert etme: sadece şaşırdığın kelimeleri 3 kez çalış, o da süper. 🍬</span>
+        <span class="type-task text-ink block">Her kelimeyi defterine <strong>3 kere yaz!</strong> ✏️</span>
+        <span class="type-small text-ink-soft block">Zor gelirse dert etme: sadece yanıldığın kelimeleri 3 kere yaz.</span>
+        <span class="type-small text-ink block font-bold">Unutma: yazdığın şeyleri sonra hatırlamak çok kolay! 🧠</span>
       </span>
     </button>
   </div>
