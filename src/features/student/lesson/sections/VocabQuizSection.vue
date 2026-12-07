@@ -128,7 +128,6 @@ function afterResults() {
       v-if="phase === 'timed' && timedSlots?.chase"
       :questions="timedQs"
       :chase="timedSlots.chase"
-      :easy-default="timedSlots.easyDefault ?? false"
       @answered="timedAnswer"
       @finish="emit('complete')"
     />

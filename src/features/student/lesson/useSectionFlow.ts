@@ -5,7 +5,7 @@
  * for the finale's "geçen derse göre". All in `localStorage` `lugu.wow.seen`,
  * every read and write guarded: without storage the full-length versions play.
  */
-import type { SectionKey } from '@/domain/content'
+import type { CharacterKey, SectionKey } from '@/domain/content'
 
 const KEY = 'lugu.wow.seen'
 
@@ -51,9 +51,9 @@ export function openingFor(sessionId: string, resumed: boolean): { ms: number } 
   return { ms }
 }
 
-/** Section card (C2): 1200 ms, 700 ms from the 4th lesson on. */
+/** Section card (C2): long enough to read the host's goal sentence. */
 export function sectionCardMs(): number {
-  return read().lessons >= 4 ? 700 : 1200
+  return 4000
 }
 
 /** The previous lessons' numbers (before this one is recorded). */
@@ -70,13 +70,24 @@ export function recordLesson(n: LessonNumbers) {
 
 /** Piko's one-line goal for a section (C2). */
 export const SECTION_GOAL: Record<SectionKey, string> = {
-  review: 'Isınma oyunu: eski kelimelerle İngilizceni geliştir.',
-  vocabulary: 'Yeni kelimelerle tanış.',
-  vocab_quiz: 'Kelimeleri oyunla pekiştir.',
-  story: 'Hikâyeyi oku, kararı sen ver.',
-  explanation: 'Kuralı küçük adımlarla keşfet.',
-  homework: 'Cümleleri kendin kur.',
-  assessment: 'Bugün öğrendiklerini göster.',
+  review: 'Bu bölümde amaç: ders arası kısa bir ısınma oyunuyla eski kelimeleri hatırlamak. En fazla 2-3 dakika!',
+  vocabulary: 'Bu bölümde amaç: yeni kelimeleri öğrenmek. Kartı çevir, anlamına ve örneğine bak.',
+  vocab_quiz: 'Bu bölümde amaç: öğrendiğin kelimeleri oyunla aklına kazımak.',
+  story: 'Bu bölümde amaç: öğrendiğimiz kelimelerle gerçek hayattan cümleler görmek.',
+  explanation: 'Bu bölümde amaç: dersin kuralını küçük adımlarla, kolayca anlamak.',
+  homework: 'Bu bölümde amaç: cümleleri artık kendin kurmak.',
+  assessment: 'Bu bölümde amaç: bugün öğrendiklerini göstermek. Acele yok!',
+}
+
+/** Who introduces each section on its opening card: a different mascot from one section to the next. */
+export const SECTION_HOST: Record<SectionKey, CharacterKey> = {
+  vocabulary: 'piko',
+  vocab_quiz: 'sasha',
+  review: 'momo',
+  story: 'dora',
+  explanation: 'leo',
+  homework: 'piko',
+  assessment: 'sasha',
 }
 
 /** Three Piko lines per section, taken in turn so the same card is not said twice in a row. */

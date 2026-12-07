@@ -25,7 +25,7 @@ import { LESSON } from './context'
 import { SECTION_COMPONENT, SECTION_LABEL } from './sections'
 import { useActivity } from './useActivity'
 import { useBreak } from './useBreak'
-import { SECTION_GOAL, SECTION_PIKO, doneLine, openingFor, previousLessons, recordLesson, sectionCardMs } from './useSectionFlow'
+import { SECTION_GOAL, SECTION_HOST, SECTION_PIKO, doneLine, openingFor, previousLessons, recordLesson, sectionCardMs } from './useSectionFlow'
 import { LEAVE_MESSAGE, LEAVE_TITLE, useLeaveGuard } from './useLeaveGuard'
 import type { LoadedLesson, useLessonSession } from './useLessonSession'
 
@@ -355,6 +355,7 @@ const headingText = computed(() => (onBreak.value ? 'Mola' : interlude.value ? '
       :goal="SECTION_GOAL[card.key]"
       :line="pikoLine(card.key)"
       :ms="card.ms"
+      :host="SECTION_HOST[card.key]"
       @done="card = null"
     />
     <VocabTipToast v-if="vocabTip && current === 'vocabulary' && !done" @done="vocabTip = false" />

@@ -19,20 +19,19 @@ import { usePlayUi } from './uiContext'
  * the clock is always also a number, an hourglass and the river's height.
  * Easy mode: the clock never drains, no red. Pause is always on screen.
  */
-const { questions, chase, easyDefault = false } = defineProps<{
+const { questions, chase } = defineProps<{
   questions: readonly TimedQ[]
   chase: { chaser: 'honey-slime' | 'caramel-river'; escapee: CharacterKey }
-  easyDefault?: boolean
 }>()
 const emit = defineEmits<{ answered: [q: TimedQ, optionIndex: number, ms: number]; finish: [r: { corrects: number; rounds: number }] }>()
 
 const ui = usePlayUi()
-const bank = createTimeBank({ easy: easyDefault })
+/* No easy mode: a round is at most 75 s and a section allows 2 rounds (~2.5 min), so nobody stays stuck in the game. */
+const MAX_ROUNDS = 2
+const bank = createTimeBank({ easy: false })
 const daily = createDailyRounds()
 const st = bank.state
 
-const easy = ref(easyDefault || daily.suggestEasy())
-const suggested = daily.suggestEasy()
 const breakCard = ref(!daily.canStart())
 const rounds = ref(0)
 /* Record run: the best score on this device, and whether this round beat it. */
@@ -66,7 +65,7 @@ function start() {
   picked.value = null
   shownAt = Date.now()
   breakCard.value = false
-  bank.setEasy(easy.value)
+  bank.setEasy(false)
   bank.start()
 }
 
@@ -147,7 +146,6 @@ const done = () => emit('finish', { corrects: totalCorrect.value, rounds: rounds
           <p class="type-body text-ink-soft">Biraz mola ver, göz dinlendir. İstersen yine de bir tur oynayabilirsin.</p>
           <div class="flex flex-wrap justify-center gap-2">
             <CandyButton @click="done">Tamam, bitir</CandyButton>
-            <BaseButton variant="quiet" @click="start">Yine de bir tur</BaseButton>
           </div>
         </div>
       </template>
@@ -155,13 +153,10 @@ const done = () => emit('finish', { corrects: totalCorrect.value, rounds: rounds
       <template v-else-if="st.status === 'ready'">
         <div class="surface rounded-card m-auto flex max-w-lg flex-col items-center gap-4 p-6 text-center">
           <LuguMascot :character="chase.escapee" expression="encouraging" :size="88" animated />
+          <p class="type-eyebrow text-ink-soft">Ders arası kısa ısınma oyunu ⚡</p>
           <p class="type-section text-ink">Piko'yu {{ chase.chaser === 'honey-slime' ? 'bal canavarından' : 'karamel nehrinden' }} kaçır!</p>
           <p class="type-body text-ink">Bildiğin şeyleri hızlı hatırla. Doğru cevap +3 saniye kazandırır. Süre dolsa da kaybetmezsin, şekerlerin kalır.</p>
-          <BaseButton :pressed="easy" variant="secondary" @click="easy = !easy">
-            Kolay mod: {{ easy ? 'açık' : 'kapalı' }}
-          </BaseButton>
-          <p class="type-small text-ink-soft">Kolay modda süre akmaz ve ekran kızarmaz. Ödül aynı.</p>
-          <p v-if="suggested && !easy" class="type-small text-ink" role="status">Son turlar zordu. İstersen kolay modu aç.</p>
+          <p class="type-small text-ink-soft">Ders arası kısa bir ısınma oyunu: tur en fazla 75 saniye, en çok 2 tur.</p>
           <CandyButton @click="start">Başla</CandyButton>
         </div>
       </template>
@@ -226,8 +221,8 @@ const done = () => emit('finish', { corrects: totalCorrect.value, rounds: rounds
           <p class="type-body text-ink">tane şekeri hızlıca hatırladın. Şekerlerin hepsi duruyor.</p>
           <div class="flex flex-wrap justify-center gap-2">
             <CandyButton @click="done">Bitir</CandyButton>
-            <BaseButton v-if="daily.canStart()" variant="secondary" @click="start">Bir tur daha</BaseButton>
-            <p v-else class="type-small text-ink-soft">Bugünlük turlar tamam. Yarın yine bekleriz.</p>
+            <BaseButton v-if="rounds < MAX_ROUNDS && daily.canStart()" variant="secondary" @click="start">Bir tur daha</BaseButton>
+            <p v-else class="type-small text-ink-soft">Isınma tamam! Şimdi asıl derse geçme zamanı.</p>
           </div>
         </div>
       </template>

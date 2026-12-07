@@ -142,7 +142,6 @@ const finished = computed(() => completed || allAttempted(st.value, ids.value))
       v-if="useTimed && timedSlots?.chase && phase !== 'results'"
       :questions="timedQs"
       :chase="timedSlots.chase"
-      :easy-default="timedSlots.easyDefault ?? false"
       @answered="timedAnswer"
       @finish="emit('complete')"
     />

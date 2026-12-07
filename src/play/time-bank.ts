@@ -94,7 +94,8 @@ export function createTimeBank(opts: { easy?: boolean; roundSeconds?: number } =
       state.elapsedMs += dtMs
       if (!state.easy) state.seconds = Math.max(0, state.seconds - (dtMs / 1000) * drainRate(state.corrects, state.elapsedMs))
       refresh()
-      if (state.easy && state.elapsedMs >= roundMs) state.status = 'end-win'
+      /* Every round is short (60-90 s), timed or not: the warm-up is a quick game, the lesson is the point. */
+      if (state.status === 'run' && state.elapsedMs >= roundMs) state.status = 'end-win'
       else if (state.seconds <= 0) state.status = 'end-time'
     },
     /** Correct answer: a shrinking bonus (`bonusFor`), capped at 10 s. */
