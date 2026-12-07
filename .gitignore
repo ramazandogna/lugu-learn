@@ -17,3 +17,7 @@ supabase/.branches/
 *.dump
 lugu-architecture-prompt.md
 supabase/functions/.env
+
+# Private per-student source material (book photos, transcriptions). Never committed.
+content-private/
+src/assets/huma_*

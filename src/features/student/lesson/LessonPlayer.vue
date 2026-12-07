@@ -20,6 +20,7 @@ import LessonIntro from './components/LessonIntro.vue'
 import SealCeremony from './components/SealCeremony.vue'
 import SectionDone from './components/SectionDone.vue'
 import SectionIntroCard from './components/SectionIntroCard.vue'
+import VocabTipToast from './components/VocabTipToast.vue'
 import { LESSON } from './context'
 import { SECTION_COMPONENT, SECTION_LABEL } from './sections'
 import { useActivity } from './useActivity'
@@ -189,6 +190,19 @@ const canSkip = computed(() => !!current.value && !flow.value.mandatory.has(curr
 const character = computed(() => (current.value ? SECTION_CHARACTER[current.value] : loaded.pkg.meta.character))
 const onBreak = computed(() => pause.offerAfter.value !== null)
 
+/* The "study each word 3 times" tip: once per visit, when the word cards open for the first time (after the section card). */
+const vocabTip = ref(false)
+let vocabTipShown = false
+watch(
+  () => stage.value === 'play' && current.value === 'vocabulary' && !card.value && !onBreak.value && !interlude.value && !flow.value.completed.has('vocabulary'),
+  (ready) => {
+    if (!ready || vocabTipShown) return
+    vocabTipShown = true
+    vocabTip.value = true
+  },
+  { immediate: true },
+)
+
 const wake = () => session.queue.wake()
 
 /* Piko: 8 s without a touch on an open page = he tilts his head; a break = he naps. */
@@ -343,6 +357,7 @@ const headingText = computed(() => (onBreak.value ? 'Mola' : interlude.value ? '
       :ms="card.ms"
       @done="card = null"
     />
+    <VocabTipToast v-if="vocabTip && current === 'vocabulary' && !done" @done="vocabTip = false" />
     <CandyFlight :trigger="flight" :from="heading" @land="landed" />
     <SealCeremony v-if="ceremony" :words="wordList.length" @done="ceremony = false" />
 

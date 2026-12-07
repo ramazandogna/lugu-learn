@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { watch } from 'vue'
 import { BaseButton } from 'rei-kit'
 
-import { BreakScene, CandyButton, CharacterBubble } from '@/design'
+import { BreakScene, CandyButton, CharacterBubble, playSound } from '@/design'
 import { BREAK_OPTIONS, type BreakMinutes, type BreakStatus } from '@/engine/break'
 
 /*
@@ -15,6 +16,17 @@ const { status, countdown, secondsLeft, nextLabel } = defineProps<{
   nextLabel: string
 }>()
 const emit = defineEmits<{ choose: [minutes: BreakMinutes]; resume: [] }>()
+
+/* Time is up: the cartoon rooster crows (and the phone buzzes) so the learner hears it from the sofa. */
+watch(
+  () => status,
+  (s, prev) => {
+    if (s !== 'over-awaiting-start' || prev !== 'running') return
+    playSound('horoz')
+    setTimeout(() => playSound('horoz'), 1800)
+    navigator.vibrate?.([200, 100, 200])
+  },
+)
 
 const label = (m: BreakMinutes) => (m === 0 ? 'Mola istemiyorum, devam' : `${m} dakika`)
 const spoken = (s: number) => `${Math.floor(s / 60)} dakika ${s % 60} saniye kaldı`
@@ -34,8 +46,8 @@ const spoken = (s: number) => `${Math.floor(s / 60)} dakika ${s % 60} saniye kal
 
   <BreakScene
     v-else
-    :title="status === 'running' ? 'Mola zamanı' : 'Mola bitti!'"
-    :message="status === 'running' ? 'Dinlen, esne, biraz hareket et. Hazır olduğunda geri dönebilirsin.' : 'Hazır olduğunda Başla düğmesine bas. Ders seni bekliyor, acele yok.'"
+    :title="status === 'running' ? 'Mola zamanı' : 'Ü-ürü-üüü! 🐓 Mola bitti!'"
+    :message="status === 'running' ? 'Dinlen, esne, biraz hareket et. Hazır olduğunda geri dönebilirsin.' : 'Horoz Karabiber uyandırma servisi! Hazır olduğunda Başla düğmesine bas, ders seni bekliyor.'"
   >
     <template #countdown>
       <p class="type-eyebrow text-ink-soft">Kalan süre</p>

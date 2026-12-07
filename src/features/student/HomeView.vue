@@ -13,6 +13,7 @@ import DayGuide from './components/DayGuide.vue'
 import MyTasks from './components/MyTasks.vue'
 import StreakChain from './components/StreakChain.vue'
 import UpcomingLessons from './components/UpcomingLessons.vue'
+import WhyEnglish from './components/WhyEnglish.vue'
 import { greetingName, isAvatarKey } from './profile'
 import { greeting, lineOfTheDay } from './motivation'
 import { useLessonTheme } from './useLessonTheme'
@@ -153,6 +154,7 @@ const hayalTo = computed(() => (current.value ? `/hayal/${current.value.id}` : n
       role="region"
     >
       <AmbientLayer kind="candy" :count="2" :active="!reduced" />
+      <div class="absolute top-3 right-3" style="z-index: var(--z-raised)"><WhyEnglish /></div>
       <div class="relative grid gap-6 p-4 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-center md:gap-8 md:p-8">
         <div class="flex min-w-0 flex-col gap-4">
           <div class="flex items-center gap-4">

@@ -19,6 +19,7 @@ export type SoundName =
   | 'piko'
   | 'lav-tik'
   | 'hover-basis'
+  | 'horoz'
 
 const KEY = 'lugu.sound.muted'
 const MASTER = 0.5
@@ -183,6 +184,18 @@ const RECIPES: Record<SoundName, (c: AudioContext, t: number) => void> = {
   piko: (c, t) => tone(c, { type: 'sine', f0: 392, f1: 330, at: t, dur: 0.18, gain: 0.1, vibrato: 6 }),
   'lav-tik': (c, t) => tone(c, { type: 'square', f0: 220, at: t, dur: 0.03, gain: 0.05 }),
   'hover-basis': (c, t) => tone(c, { type: 'sine', f0: 1000, at: t, dur: 0.02, gain: 0.06 }),
+  /* Cartoon rooster "ü-ürü-üüü!" for the end of a break: four squawky syllables, the third long and wobbly. */
+  horoz: (c, t) => {
+    const crow = (f0: number, f1: number, at: number, dur: number, vibrato?: number) => {
+      tone(c, { type: 'sawtooth', f0, f1, at, dur, gain: 0.09, filter: { type: 'bandpass', freq: 1400 }, vibrato })
+      tone(c, { type: 'square', f0: f0 * 2, f1: f1 * 2, at, dur, gain: 0.025, filter: { type: 'lowpass', freq: 2600 }, vibrato })
+    }
+    crow(520, 700, t, 0.16)
+    crow(640, 820, t + 0.2, 0.16)
+    crow(760, 1050, t + 0.4, 0.22)
+    crow(1050, 940, t + 0.6, 0.65, 9)
+    crow(900, 520, t + 1.25, 0.3)
+  },
 }
 
 /** Play one effect. No-op when muted, before the first gesture, or without Web Audio. */
