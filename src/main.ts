@@ -3,6 +3,7 @@ import { setThemeStorageKey } from 'rei-kit'
 import App from './App.vue'
 import { router } from './router'
 import './assets/main.css'
+import { printSignature } from './signature'
 
 // Before anything reads the theme: another rei-kit app on the same origin would share the key.
 setThemeStorageKey('lugu-theme')
@@ -32,3 +33,5 @@ app.use(router)
 router.isReady().then(() => app.mount('#app'))
 // iOS only runs :active (the press feedback) when something listens for touch.
 document.addEventListener('touchstart', () => {}, { passive: true })
+
+printSignature()

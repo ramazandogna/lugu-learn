@@ -85,6 +85,7 @@ useDocumentArea('student', () => scopeDocument)
       :class="hideTabs ? 'pb-[calc(env(safe-area-inset-bottom)+var(--space-6))]' : 'pb-[calc(var(--tabbar-h)+env(safe-area-inset-bottom)+var(--space-6))]'"
     >
       <slot />
+      <SiteFooter />
     </main>
     <div v-if="!hideTabs" class="md:hidden">
       <TabBar :items="items" :active="active" :label="navLabel" />

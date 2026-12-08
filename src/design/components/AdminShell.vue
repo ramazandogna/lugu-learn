@@ -81,6 +81,7 @@ useDocumentArea('admin', () => scopeDocument)
       </header>
       <main id="lugu-admin-main" class="mx-auto w-full max-w-(--measure-page) flex-1 px-4 py-6 lg:px-8 lg:py-8">
         <slot />
+        <SiteFooter />
       </main>
     </div>
 

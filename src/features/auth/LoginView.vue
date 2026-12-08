@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SiteFooter from '@/components/SiteFooter.vue'
 import { nextTick, ref, useTemplateRef } from 'vue'
 import { Mail, TriangleAlert } from 'lucide-vue-next'
 import { useRoute, useRouter } from 'vue-router'
@@ -122,6 +123,7 @@ async function submit() {
         </form>
       </div>
     </main>
+    <SiteFooter />
   </WorldBackground>
 </template>
 
